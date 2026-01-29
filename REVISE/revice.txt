@@ -1,0 +1,102 @@
+Java String compareTo() Method Notes
+1. Purpose
+
+Compares two strings lexicographically (dictionary order based on Unicode values).
+
+Method signature:
+
+int compareTo(String anotherString)
+
+2. Return Values
+Result	Meaning
+0	Strings are equal
+<0	Calling string is less than anotherString
+>0	Calling string is greater than anotherString
+3. How It Works
+
+Compares characters one by one from the start.
+
+Stops at first unequal character.
+
+If all matched, shorter string is smaller.
+
+Example:
+
+String s1 = "apple";
+String s2 = "app";
+
+System.out.println(s1.compareTo(s2)); // >0, because "apple" > "app"
+System.out.println(s2.compareTo(s1)); // <0, because "app" < "apple"
+
+4. Case Sensitivity
+
+compareTo() is case-sensitive
+
+"Apple".compareTo("apple"); // negative because 'A' < 'a'
+
+
+Case-insensitive version:
+
+"Apple".compareToIgnoreCase("apple"); // 0
+
+5. Quick Examples
+"apple".compareTo("banana"); // negative
+"banana".compareTo("apple"); // positive
+"apple".compareTo("apple");  // 0
+"app".compareTo("apple");    // negative
+
+6. Uses
+
+Sorting strings lexicographically
+
+Checking alphabetical order
+
+Implementing custom ordering in collections
+
+
+
+
+
+
+
+	LIST
+----------------------
+
+List.addAll() — (This means: “Take everything inside list2 and append it to the end of list1.”)
+
+🔹 Definition
+addAll() is a method in the List interface that adds all elements from another collection into the current list.
+
+🔹 Syntax
+list1.addAll(list2);
+list1.addAll(index, list2);
+
+🔹 Description
+addAll(list2) → appends all elements of list2 at the end of list1.
+addAll(index, list2) → inserts all elements of list2 starting from the given index.
+
+Returns true if the list changed (i.e., elements were actually added).
+
+🔹 Example
+List<Integer> a = new ArrayList<>(Arrays.asList(1, 2, 3));
+List<Integer> b = new ArrayList<>(Arrays.asList(4, 5));
+
+a.addAll(b);
+System.out.println(a); // [1, 2, 3, 4, 5]
+
+a.addAll(1, b);
+System.out.println(a); // [1, 4, 5, 2, 3, 4, 5]
+
+🔹 Time Complexity
+O(n) → where n = number of elements being added.
+
+🔹 Common Uses
+Merging two lists.
+Copying elements from another collection.
+Combining sublists into one list.
+
+🔹 Note
+Works with all collections (ArrayList, LinkedList, etc.).
+Throws NullPointerException if the provided collection is null.
+
+
